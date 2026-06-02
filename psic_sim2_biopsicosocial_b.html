@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Simulacro Psicología — Bases Biopsicosociales — Aprendizaje, Emoción, Inteligencia y Personalidad — Asesorías Académicas Izamal</title>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#0033cc;--azul-dark:#002299;--azul-light:#e8eeff;--naranja:#ff4500;--naranja-mid:#ff8c00;--bg:#f0f4ff;--card:#fff;--txt:#1a1a2e;--sub:#5a6080;--rad:14px;--shadow:0 6px 24px rgba(0,51,204,.13);}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 30px;}
+.hero{width:100%;background:linear-gradient(135deg,#0033cc 0%,#0011aa 60%,#001188 100%);padding:24px 20px 18px;display:flex;flex-direction:column;align-items:center;margin-bottom:18px;box-shadow:0 4px 20px rgba(0,0,0,.25);}
+.hero-inner{max-width:760px;width:100%;display:flex;align-items:center;gap:16px;}
+.hero-logo{width:76px;height:76px;flex-shrink:0;background:#fff;border-radius:50%;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.3);}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.hero-title{font-size:1.15rem;font-weight:800;color:#fff;line-height:1.2;}
+.hero-title span{color:#ff8c00}
+.hero-subtitle{font-size:.76rem;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.5;}
+.hero-badge{display:inline-block;background:rgba(255,140,0,.25);border:1px solid rgba(255,140,0,.5);border-radius:20px;padding:3px 12px;font-size:.68rem;color:#ffd080;font-weight:700;margin-top:6px;}
+.hero-stripe{width:100%;height:4px;background:linear-gradient(90deg,#ff4500,#ff8c00,#ff4500);margin-top:16px;border-radius:3px;opacity:.7;}
+.wrap{width:100%;max-width:760px;padding:0 12px;}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:22px 20px;margin-bottom:14px;}
+#screen-home h2{font-size:1.2rem;text-align:center;margin-bottom:6px;color:var(--azul);font-weight:800;}
+.home-sub{text-align:center;color:var(--sub);margin-bottom:18px;font-size:.84rem;line-height:1.6;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.info-card{background:var(--azul-light);border-radius:12px;padding:13px 8px;text-align:center;border:2px solid #c0d0f0;}
+.info-card .val{font-size:1.3rem;font-weight:800;color:var(--azul);}
+.info-card .lbl{font-size:.7rem;color:var(--sub);margin-top:3px;font-weight:600;}
+.btn-primary{width:100%;border:none;border-radius:12px;padding:14px;cursor:pointer;font-size:.97rem;font-weight:800;background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));color:#fff;box-shadow:0 4px 14px rgba(255,69,0,.35);transition:opacity .2s,transform .1s;}
+.btn-primary:hover{opacity:.92;}.btn-primary:active{transform:scale(.98);}
+#screen-exam{padding:0;}
+.exam-header{padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.lectura-pill{font-size:.76rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--azul),var(--azul-dark));padding:5px 13px;border-radius:20px;max-width:65%;line-height:1.3;}
+.timer-box{font-size:1rem;font-weight:800;padding:5px 13px;border-radius:20px;background:var(--azul-light);color:var(--azul);min-width:72px;text-align:center;border:2px solid #c0d0f0;flex-shrink:0;transition:all .3s;}
+.timer-box.warn{background:#fff3e8;color:#cc5500;border-color:#ffb080;}
+.timer-box.danger{background:#fff0f0;color:#cc0000;border-color:#ffb0b0;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.progress-wrap{margin:0 20px 6px;height:6px;background:#e0e8ff;border-radius:3px;overflow:hidden;}
+.progress-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--naranja),var(--naranja-mid));transition:width .35s;}
+.nav-section{padding:8px 20px 12px;border-bottom:2px solid var(--azul-light);}
+.nav-label{font-size:.69rem;color:var(--sub);margin-bottom:6px;font-weight:700;letter-spacing:.3px;}
+.nav-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.nav-sep{width:100%;font-size:.67rem;color:var(--sub);font-weight:700;margin:5px 0 3px;letter-spacing:.3px;}
+.nav-btn{width:30px;height:30px;border-radius:7px;border:2px solid #d0d8f0;background:#fff;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;color:var(--txt);flex-shrink:0;}
+.nav-btn:hover{border-color:var(--azul);background:var(--azul-light);}
+.nav-btn.answered{background:var(--azul);border-color:var(--azul);color:#fff;}
+.nav-btn.wrong-nav{background:var(--naranja);border-color:var(--naranja);color:#fff;}
+.nav-btn.current{border-width:3px;transform:scale(1.1);}
+.exam-body{padding:14px 20px 20px;}
+.lectura-header{font-size:.88rem;font-weight:800;color:var(--azul);margin-bottom:12px;padding:8px 12px;background:var(--azul-light);border-radius:9px;border-left:4px solid var(--azul);}
+.lectura-texto{font-size:.87rem;line-height:1.8;color:var(--txt);margin-bottom:18px;padding:14px 16px;background:#fafbff;border:1px solid #d8e0f0;border-radius:10px;max-height:260px;overflow-y:auto;}
+.lectura-texto p{margin-bottom:10px;}.lectura-texto p:last-child{margin-bottom:0;}
+.q-num{font-size:.72rem;color:var(--sub);margin-bottom:6px;font-weight:700;letter-spacing:.3px;}
+.q-text{font-size:.94rem;line-height:1.7;margin-bottom:14px;font-weight:500;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.opt-btn{border:2px solid #d0d8f0;border-radius:10px;background:#fff;padding:11px 14px;text-align:left;cursor:pointer;font-size:.88rem;line-height:1.5;transition:border-color .18s,background .18s;display:flex;align-items:flex-start;gap:10px;width:100%;}
+.opt-btn:hover:not(:disabled){border-color:var(--azul);background:var(--azul-light);}
+.opt-letter{min-width:26px;height:26px;border-radius:50%;background:#e8eeff;font-weight:800;font-size:.79rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;color:var(--azul);}
+.opt-btn.correct{border-color:#27ae60;background:#eafaf1;}.opt-btn.correct .opt-letter{background:#27ae60;color:#fff;}
+.opt-btn.wrong{border-color:var(--naranja);background:#fff3f0;}.opt-btn.wrong .opt-letter{background:var(--naranja);color:#fff;}
+.opt-btn:disabled{cursor:default;}
+.explanation{display:none;margin-top:11px;background:#f8f9fe;border-left:4px solid #27ae60;padding:9px 13px;border-radius:0 8px 8px 0;font-size:.83rem;line-height:1.65;color:var(--txt);}
+.explanation.show{display:block;}.explanation.fail{border-left-color:var(--naranja);}
+.exam-footer{padding:0 20px 18px;display:flex;gap:8px;align-items:center;margin-top:12px;}
+.btn-nav{flex:1;padding:10px 5px;border-radius:10px;border:2px solid #d0d8f0;background:#fff;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--txt);transition:all .18s;}
+.btn-nav:hover{border-color:var(--azul);background:var(--azul-light);}.btn-nav:disabled{opacity:.35;cursor:default;}
+.btn-entregar{padding:10px 15px;border-radius:10px;border:none;font-size:.85rem;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));white-space:nowrap;box-shadow:0 3px 10px rgba(255,69,0,.3);}
+#screen-timeout{text-align:center;}
+#screen-timeout h2{font-size:1.2rem;margin-bottom:10px;color:var(--naranja);}
+#screen-timeout p{color:var(--sub);margin-bottom:20px;line-height:1.6;}
+#screen-results h2{text-align:center;font-size:1.2rem;margin-bottom:14px;color:var(--azul);font-weight:800;}
+.result-summary{background:linear-gradient(135deg,var(--azul),var(--azul-dark));border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,51,204,.25);}
+.result-score{font-size:2.5rem;font-weight:800;color:#fff;}
+.result-label{font-size:.82rem;color:rgba(255,255,255,.8);margin-top:3px;}
+.lect-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.lect-card{border-radius:12px;padding:13px;border:2px solid #c0d0f0;background:var(--azul-light);}
+.lect-card-title{font-size:.68rem;font-weight:800;color:var(--azul);text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px;}
+.lect-card-score{font-size:1.5rem;font-weight:800;color:var(--azul);}
+.lect-card-pct{font-size:.75rem;color:var(--sub);margin-top:2px;}
+.result-bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px;}
+.rbar-card{border-radius:11px;padding:11px 7px;text-align:center;color:#fff;}
+.rbar-val{font-size:1.2rem;font-weight:800;}.rbar-lbl{font-size:.67rem;opacity:.85;margin-top:2px;}
+.cne-block{background:#fff;border:2px solid #c0d0f0;border-radius:12px;padding:15px 17px;margin-bottom:14px;}
+.cne-title{font-size:.73rem;font-weight:800;color:var(--azul);letter-spacing:.4px;margin-bottom:9px;text-transform:uppercase;}
+.cne-score-row{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;}
+.cne-score{font-size:2.4rem;font-weight:800;line-height:1;}
+.cne-max{font-size:.8rem;color:var(--sub);font-weight:600;}
+.cne-label{font-size:.8rem;font-weight:700;margin-bottom:11px;}
+.cne-scale-labels{display:flex;justify-content:space-between;font-size:.62rem;color:var(--sub);margin-bottom:3px;}
+.cne-track{height:10px;background:#e8eeff;border-radius:5px;overflow:hidden;}
+.cne-fill{height:100%;border-radius:5px;transition:width .9s ease;}
+.cne-ticks{display:flex;justify-content:space-between;margin-top:2px;}.cne-tick{font-size:.58rem;color:#aab4d4;}
+.cne-note{font-size:.67rem;color:var(--sub);margin-top:8px;line-height:1.5;border-top:1px solid #e8eeff;padding-top:6px;}
+.review-section h3{font-size:.86rem;margin-bottom:9px;font-weight:800;color:var(--azul);}
+.rev-lect-hdr{font-size:.78rem;font-weight:800;margin:12px 0 7px;padding:5px 11px;border-radius:7px;background:var(--azul-light);color:var(--azul);}
+.rev-item{border:1px solid #d8e4f8;border-radius:9px;padding:11px 13px;margin-bottom:7px;}
+.rev-header{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.rev-badge{font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:20px;}
+.rev-badge.ok{background:#d5f5e3;color:#1e8449;}.rev-badge.fail{background:#fce4e4;color:#c0392b;}.rev-badge.skip{background:#f0f0f0;color:#888;}
+.rev-num{font-size:.68rem;color:#aaa;}.rev-q{font-size:.83rem;line-height:1.5;margin-bottom:4px;}
+.rev-ans{font-size:.77rem;color:var(--sub);}.rev-ans.ok-ans{color:#1e8449;font-weight:600;}
+.rev-exp{font-size:.77rem;color:var(--txt);margin-top:4px;border-top:1px solid #eef0f8;padding-top:4px;line-height:1.5;}
+.btn-retry{background:linear-gradient(135deg,var(--azul),var(--azul-dark));color:#fff;border:none;border-radius:12px;width:100%;padding:12px;font-size:.93rem;font-weight:800;cursor:pointer;margin-top:10px;}.btn-retry:hover{opacity:.88;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,20,80,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:14px;padding:22px 18px;max-width:330px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.2);}
+.modal h3{font-size:.97rem;margin-bottom:7px;color:var(--azul);font-weight:800;}
+.modal p{font-size:.83rem;color:var(--sub);margin-bottom:16px;line-height:1.6;}
+.modal-btns{display:flex;gap:8px;}.modal-btns button{flex:1;padding:10px;border-radius:9px;border:none;font-size:.86rem;font-weight:700;cursor:pointer;}
+.btn-cancel{background:#eef0f8;color:var(--txt);}.btn-confirm{background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));color:#fff;}
+@media(max-width:560px){body{padding:0 0 20px;}.wrap{padding:0 8px;}.card{padding:16px 12px;}.exam-header,.exam-body,.exam-footer,.nav-section,.progress-wrap{padding-left:13px;padding-right:13px;}.nav-btn{width:27px;height:27px;font-size:.74rem;}.result-score{font-size:2rem;}.cne-score{font-size:1.9rem;}.lect-results{grid-template-columns:1fr;}.info-grid{grid-template-columns:1fr 1fr;}}
+
+.habilidades-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.hab-tag{background:var(--azul-light);border:1px solid #c0d0f0;border-radius:8px;
+  padding:9px 10px;font-size:.76rem;color:var(--azul);font-weight:600;
+  display:flex;align-items:center;gap:7px;}
+.q-text{white-space:pre-line;font-size:.93rem;line-height:1.8;margin-bottom:14px;font-weight:500;}
+.tip-box{background:#f0f7ff;border:1px solid #c0d8f0;border-radius:10px;
+  padding:11px 14px;margin-bottom:16px;font-size:.8rem;color:#2c5282;line-height:1.7;}
+</style>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo"><img src="logo.png" alt="Logo" style="width:60px;height:60px;object-fit:contain"></div>
+    <div>
+      <div class="hero-title">Asesorías Académicas <span>Izamal</span></div>
+      <div class="hero-subtitle">Simulacro EXANI-II · Psicología · Subárea 1: Bases Biopsicosociales</div>
+      <span class="hero-badge">🧠 Subárea 1: Bases Biopsicosociales</span>
+    </div>
+  </div>
+  <div class="hero-stripe"></div>
+</div>
+<div class="wrap">
+<div class="card" id="screen-home">
+  <h2>Simulacro 2 — Bases Biopsicosociales — Aprendizaje, Emoción, Inteligencia y Personalidad</h2>
+  <p class="home-sub">Repaso general · Módulo Psicología EXANI-II<br>Reactivos basados en ediciones pasadas y simuladores oficiales.</p>
+  <div class="habilidades-grid"><div class="hab-tag"><span>🧬</span> Neurona, mielina y SNA (4)</div><div class="hab-tag"><span>🔁</span> Condicionamiento clásico y operante (5)</div><div class="hab-tag"><span>💡</span> Inteligencia emocional y teorías de la personalidad (6)</div><div class="hab-tag"><span>🌱</span> Desarrollo psicológico y motivación (9)</div></div>
+  <div class="info-grid">
+    <div class="info-card"><div class="val">24</div><div class="lbl">Preguntas</div></div>
+    <div class="info-card"><div class="val">40 min</div><div class="lbl">Tiempo</div></div>
+    <div class="info-card"><div class="val">V2</div><div class="lbl">Versión</div></div>
+  </div>
+  <div class="tip-box">💡 <strong>Tip EXANI-II:</strong> En Psicología predominan reactivos conceptuales. Asocia cada corriente con su autor y método principal. En procesos psicológicos, distingue los tipos (memoria, atención, aprendizaje). Elimina opciones anacrónicas.</div>
+  <button class="btn-primary" onclick="startExam()">▶ Comenzar simulacro</button>
+</div>
+<div class="card" id="screen-exam" style="display:none;padding:0">
+  <div class="exam-header">
+    <div class="lectura-pill">🧠 Subárea 1: Bases Biopsicosociales</div>
+    <div class="timer-box" id="timer-box">40:00</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+  <div class="nav-section">
+    <div class="nav-label">Azul: correcta · Naranja: incorrecta · Gris: pendiente</div>
+    <div class="nav-grid" id="nav-grid"></div>
+  </div>
+  <div class="exam-body">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="explanation" id="explanation"></div>
+  </div>
+  <div class="exam-footer">
+    <button class="btn-nav" id="btn-prev" onclick="goTo(STATE.qIdx-1)">← Anterior</button>
+    <button class="btn-nav" id="btn-next-nav" onclick="goTo(STATE.qIdx+1)">Siguiente →</button>
+    <button class="btn-entregar" id="btn-entregar" style="display:none" onclick="pedirConfirmar()">Entregar</button>
+  </div>
+</div>
+<div class="card" id="screen-timeout" style="display:none">
+  <h2 style="color:var(--naranja);text-align:center;margin-bottom:10px">⏰ Tiempo agotado</h2>
+  <p style="text-align:center;color:var(--sub);margin-bottom:20px">Se agotó el tiempo. Las preguntas sin responder cuentan como incorrectas.</p>
+  <button class="btn-retry" onclick="finishAndShow()">Ver resultados →</button>
+</div>
+<div class="card" id="screen-results" style="display:none">
+  <h2>📊 Resultados del simulacro</h2>
+  <div class="result-summary"><div class="result-score" id="res-score">—</div><div class="result-label">Reactivos correctos · 24 preguntas</div></div>
+  <div class="cne-block">
+    <div class="cne-title">📊 Índice CENEVAL Estimado</div>
+    <div class="cne-score-row"><span class="cne-score" id="cne-val">—</span><span class="cne-max">/ 1300</span></div>
+    <div class="cne-label" id="cne-lbl"></div>
+    <div class="cne-scale-labels"><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200</span><span>1300</span></div>
+    <div class="cne-track"><div class="cne-fill" id="cne-bar" style="width:0%"></div></div>
+    <div class="cne-ticks"><span class="cne-tick">▲Mín</span><span class="cne-tick" style="margin:0 auto">▲Media(1000)</span><span class="cne-tick">Máx▲</span></div>
+    <div class="cne-note" id="cne-note"></div>
+  </div>
+  <div class="result-bars">
+    <div class="rbar-card" style="background:#27ae60"><div class="rbar-val" id="res-ok">0</div><div class="rbar-lbl">Correctas</div></div>
+    <div class="rbar-card" style="background:var(--naranja)"><div class="rbar-val" id="res-fail">0</div><div class="rbar-lbl">Incorrectas</div></div>
+    <div class="rbar-card" style="background:#95a5a6"><div class="rbar-val" id="res-skip">0</div><div class="rbar-lbl">Sin responder</div></div>
+  </div>
+  <div class="review-section"><h3>Revisión detallada</h3><div id="review-list"></div></div>
+  <button class="btn-retry" onclick="retryExam()">🔄 Intentar de nuevo</button>
+</div>
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3>¿Entregar el simulacro?</h3><p id="modal-msg"></p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="confirmarEntrega()">Entregar</button>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const BANCO = [
+{
+"tipo": "regular",
+"enunciado": "¿Qué función cumplen las dendritas en la neurona?",
+"a": "Transmitir el impulso nervioso desde el soma hacia otras neuronas o efectores.",
+"b": "Recibir señales eléctricas y químicas de otras neuronas y conducirlas hacia el soma.",
+"c": "Producir los neurotransmisores necesarios para la comunicación sináptica.",
+"correcta": "b",
+"exp": "Las dendritas son prolongaciones ramificadas del soma neuronal especializadas en recibir señales aferentes (de otras neuronas). Aumentan la superficie de recepción de la neurona. Los impulsos se integran en el soma y, si superan el umbral, se generará un potencial de acción en el axón. Las espinas dendríticas son sitios especializados de contacto sináptico. El axón (no las dendritas) transmite la señal eferente."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la diferencia entre el sistema nervioso somático y el autónomo?",
+"a": "El somático es involuntario y controla los músculos esqueléticos ; el autónomo es voluntario: regula las funciones de órganos internos ",
+"b": "El sistema nervioso somático controla los músculos esqueléticos (movimientos voluntarios y reflejos); el autónomo regula las funciones involuntarias de órganos internos (corazón, glándulas, vísceras).",
+"c": "Son la misma división con diferente nombre según el autor.",
+"correcta": "b",
+"exp": "Sistema nervioso somático: inerva músculos esqueléticos; permite movimientos voluntarios conscientes y reflejos espinales involuntarios. Sistema nervioso autónomo (SNA): regula funciones involuntarias viscerales mediante dos ramas opuestas: simpática (urgencia/estrés: adrenalina) y parasimpática (reposo/digestión: acetilcolina). El SNA mantiene la homeostasis del organismo de forma inconsciente y continua."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la función de la glándula tiroides en el sistema endócrino?",
+"a": "Producir insulina para regular los niveles de glucosa en sangre ademas de el crecimiento y la funcion sexual",
+"b": "Producir tiroxina (T3 y T4) que regula el metabolismo basal, el crecimiento y el desarrollo.",
+"c": "Secretar adrenalina en respuesta al estrés agudo.",
+"correcta": "b",
+"exp": "La glándula tiroides (en el cuello) produce: T3 (triyodotironina) y T4 (tiroxina), que regulan la tasa metabólica basal, el crecimiento y el desarrollo del SNC (especialmente en la infancia). También produce calcitonina (regula el calcio). Su deficiencia causa hipotiroidismo (fatiga, peso, depresión); su exceso, hipertiroidismo (ansiedad, pérdida de peso, taquicardia). La insulina la produce el páncreas; la adrenalina las suprarrenales."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál de las siguientes emociones está correctamente relacionada con sus tres componentes: cognitivo, fisiológico y conductual?",
+"a": "Hambre: interpretación de peligro, taquicardia y huida.",
+"b": "Tristeza: interpretación de pérdida, llanto/tensión muscular y aislamiento o búsqueda de apoyo.",
+"c": "Reflejo: reacción automática sin componente cognitivo ni conductual.",
+"correcta": "b",
+"exp": "La tristeza es una emoción con tres componentes claros: Cognitivo: evaluación de una pérdida (persona, objeto, meta). Fisiológico: llanto, tensión muscular, fatiga, disminución de energía. Conductual: tendencia al aislamiento, disminución de actividad o búsqueda de apoyo social. Los reflejos no son emociones. El hambre es una necesidad fisiológica, no una emoción. Reactivo real del EXANI-II (Studocu): 'La tristeza implica los tres componentes de la emoción'."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la teoría de Piaget sobre el desarrollo cognitivo y cuáles son sus etapas?",
+"a": "Propone que el desarrollo cognitivo es continuo y no tiene etapas definidas.",
+"b": "Propone 4 etapas: sensoriomotora (0-2 años), preoperacional (2-7), operaciones concretas (7-11) y operaciones formales (11+), en las que el niño construye activamente el conocimiento.",
+"c": "Propone que el pensamiento se desarrolla solo mediante el lenguaje y que el desarrollo cognitivo se da segun el ambiente en el cual se viva",
+"correcta": "b",
+"exp": "Jean Piaget (psicología del desarrollo): los niños construyen activamente el conocimiento mediante la asimilación (incorporar nueva info a esquemas existentes) y la acomodación (modificar esquemas ante nueva info). Etapas: Sensoriomotora: inteligencia práctica, permanencia del objeto. Preoperacional: pensamiento simbólico, egocentrismo, no conservación. Operaciones concretas: conservación, clasificación, seriación. Formales: pensamiento abstracto, hipotético-deductivo. Reactivo real ."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las glándulas suprarrenales y qué hormonas producen?",
+"a": "Son glándulas en los riñones que producen insulina y glucagón.",
+"b": "Son glándulas sobre los riñones que producen: médula (adrenalina y noradrenalina) y corteza (cortisol, aldosterona y andrógenos).",
+"c": "Solo producen adrenalina en situaciones de estrés.",
+"correcta": "b",
+"exp": "Las glándulas suprarrenales tienen dos partes: Médula suprarrenal (interna): produce catecolaminas: adrenalina (80%) y noradrenalina (20%) en respuesta al estrés agudo (simpático). Corteza suprarrenal (externa): produce glucocorticoides (cortisol: estrés crónico, antiinflamatorio), mineralocorticoides (aldosterona: Na/K, TA) y andrógenos suprarrenales. El cortisol es la principal hormona del estrés a largo plazo."
+},
+{
+"tipo": "asoc",
+"enunciado": "Relaciona cada hormona con su glándula productora y función principal.\n1. Insulina  2. Cortisol  3. Adrenalina  4. Oxitocina\n—\na) Neurohipófisis; estimula contracciones uterinas y eyección de leche; vínculo social.\nb) Médula suprarrenal; respuesta de 'lucha o huida', aumenta FC y glucemia.\nc) Páncreas (células beta); reduce la glucemia facilitando la captación de glucosa.\nd) Corteza suprarrenal; respuesta al estrés crónico, antiinflamatorio, regula metabolismo.",
+"a": "1c - 2d - 3b - 4a",
+"b": "1d - 2c - 3a - 4b",
+"c": "1b - 2a - 3d - 4c",
+"correcta": "a",
+"exp": "Insulina (1c): célula beta pancreática; reduce glucemia. Cortisol (2d): corteza suprarrenal zona fascicular; glucocorticoide del estrés crónico. Adrenalina (3b): médula suprarrenal; respuesta simpática aguda, 'hormona del estrés' inmediato. Oxitocina (4a): sintetizada en hipotálamo, almacenada y liberada por neurohipófisis; vínculos afectivos, lactancia, parto."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es el proceso de la percepción y cómo se diferencia de la sensación?",
+"a": "Son sinónimos: percibir y sentir son la misma operación psicológica.",
+"b": "La sensación es la captación de estímulos por los receptores sensoriales (proceso físico); la percepción es la interpretación y organización activa de esas sensaciones por el cerebro (proceso psicológico).",
+"c": "La percepción (captacion de estimulos ) ocurre antes que la sensación (proceso activo de procesar la percepcion ) en el procesamiento de información. Es decir, primero se percibe y luego de siente",
+"correcta": "b",
+"exp": "Sensación: proceso fisiológico en que los receptores sensoriales (oído, ojo, piel) convierten estímulos físicos en señales nerviosas. Percepción: proceso psicológico activo de organización, interpretación y significación de las sensaciones. La percepción es subjetiva e influida por: experiencias previas, expectativas, atención, cultura y contexto. Ejemplo: dos personas pueden tener la misma sensación visual de un objeto ambiguo pero percibirlo diferente (Gestalt)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los principios de organización perceptual propuestos por la psicología de la Gestalt?",
+"a": "La percepción es siempre caótica y depende solo de los estímulos físicos. La percepcion incluye la informacion visual, auditiva y tactil",
+"b": "Los principios de figura-fondo, proximidad, semejanza, continuidad, cierre y pregnancia: el cerebro tiende a organizar los estímulos en conjuntos con sentido.",
+"c": "La percepción solo organiza información visual, no auditiva ni táctil.",
+"correcta": "b",
+"exp": "La psicología de la Gestalt (Wertheimer, Köhler, Koffka) propone que 'el todo es más que la suma de las partes'. Principios: Figura-fondo: distinguir objeto del contexto. Proximidad: elementos cercanos se perciben juntos. Semejanza: elementos parecidos se agrupan. Continuidad: preferencia por líneas suaves. Cierre: completar figuras incompletas. Pregnancia: tendencia a la forma más simple y regular. Estos principios se aplican en diseño gráfico, publicidad y psicología clínica."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los tipos de aprendizaje según el conductismo?",
+"a": "Solo el aprendizaje por observación o modelamiento.",
+"b": "Condicionamiento clásico (Pavlov): asociación estímulo neutro-respuesta; condicionamiento operante (Skinner): la conducta es reforzada o castigada por sus consecuencias.",
+"c": "Solo el aprendizaje cognitivo por insight.",
+"correcta": "b",
+"exp": "Conductismo: aprendizaje = cambio en conducta observable. Condicionamiento clásico (Pavlov, 1890s): el perro aprendió a salivar ante la campana (EC) por asociación con la comida (EI). Generalización, discriminación, extinción. Condicionamiento operante (Thorndike ley del efecto; Skinner): la conducta aumenta con el refuerzo (positivo: añadir algo agradable; negativo: quitar algo aversivo) y disminuye con el castigo. Programas de refuerzo: razón, intervalo."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la diferencia entre el aprendizaje por condicionamiento clásico y el operante?",
+"a": "Son el mismo tipo de aprendizaje con diferente nombre.",
+"b": "En el condicionamiento clásico la conducta es refleja/involuntaria y se asocia a un estímulo; en el operante la conducta voluntaria es reforzada o castigada según sus consecuencias.",
+"c": "El condicionamiento operante fue descubierto por Pavlov; el clásico por Skinner, el cual afirma que la conducta es voluntaria y se asocia a un estimulo",
+"correcta": "b",
+"exp": "Condicionamiento clásico (respondiente/Pavlov): la respuesta es automática/refleja (salivación, miedo), el organismo es pasivo, se asocia un EC con un EI. Condicionamiento operante (instrumental/Skinner): la conducta es voluntaria/emitida, el organismo actúa sobre el ambiente y las consecuencias (refuerzo/castigo) determinan si la conducta se repetirá. Son los dos pilares del conductismo y tienen aplicaciones clínicas en terapia de conducta."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los tipos de reforzadores en el condicionamiento operante?",
+"a": "Solo existen reforzadores positivos (recompensas).",
+"b": "Reforzador positivo (añadir algo agradable que aumenta la conducta), reforzador negativo (quitar algo aversivo que también aumenta la conducta), castigo positivo (añadir algo aversivo que disminuye la conducta) y castigo negativo (quitar algo agradable que disminuye la conducta).",
+"c": "Solo existen reforzadores negativos (castigos).",
+"correcta": "b",
+"exp": "En el condicionamiento operante de Skinner: Refuerzo positivo: se añade estímulo agradable → aumenta conducta (dar caramelo al niño que estudia). Refuerzo negativo: se elimina estímulo aversivo → aumenta conducta (quitar dolor al tomar analgésico). Castigo positivo: se añade estímulo aversivo → disminuye conducta (regañar). Castigo negativo: se elimina estímulo agradable → disminuye conducta (quitar el teléfono). 'Positivo/negativo' se refiere a añadir/quitar, no a bueno/malo."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la teoría de los rasgos de personalidad de Gordon Allport?",
+"a": "Propone que la personalidad se determina completamente por el inconsciente, pero puede ser influida por factores externos que van moldeandola",
+"b": "Propone que la personalidad consiste en una organización única de rasgos: rasgos cardinales (dominan toda la vida), centrales (características principales) y secundarios (específicos de situaciones).",
+"c": "Propone que la personalidad es idéntica en todos los seres humanos.",
+"correcta": "b",
+"exp": "Allport (1937) definió la personalidad como 'la organización dinámica dentro del individuo de los sistemas psicofísicos que determinan su conducta y pensamiento'. Clasificó los rasgos en: Cardinal: un rasgo tan dominante que define toda la personalidad (raro; ej. una persona 'machiavélica'). Centrales: 5-10 rasgos principales que caracterizan a la persona. Secundarios: situacionales, menos consistentes (preferencias, actitudes específicas). Es la base de los modelos actuales de personalidad (Big Five)."
+},
+{
+"tipo": "asoc",
+"enunciado": "Relaciona cada etapa del desarrollo psicosocial de Erikson con el conflicto que la caracteriza.\n1. Adolescencia (12-18 años)  2. Primera infancia (1-3 años)  3. Adultez media (40-65 años)  4. Vejez (65+ años)\n—\na) Integridad del yo vs. desesperación: reflexión sobre la vida vivida.\nb) Autonomía vs. vergüenza y duda: desarrollo de la independencia.\nc) Generatividad vs. estancamiento: contribuir a las generaciones futuras.\nd) Identidad vs. confusión de roles: ¿quién soy yo?",
+"a": "1d - 2b - 3c - 4a",
+"b": "1c - 2d - 3a - 4b",
+"c": "1b - 2a - 3d - 4c",
+"correcta": "a",
+"exp": "Adolescencia (1d): el principal desafío es formar una identidad coherente (quién soy, qué valores tengo). Primera infancia (2b): el niño aprende a hacer cosas por sí mismo; si se le avergüenza excesivamente, desarrolla duda. Adultez media (3c): preocupación por contribuir a la sociedad y guiar a las nuevas generaciones. Vejez (4a): mirada retrospectiva; satisfacción (integridad) o amargura (desesperación) según cómo se vivió."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué es el aprendizaje social o vicario según Bandura?",
+"a": "El aprendizaje por condicionamiento operante mediante refuerzos directos.",
+"b": "El aprendizaje que ocurre mediante la observación e imitación de modelos, sin necesidad de refuerzo directo: observar, retener, reproducir y estar motivado.",
+"c": "El aprendizaje exclusivamente cognitivo que no involucra conducta observable.",
+"correcta": "b",
+"exp": "Albert Bandura (1977) propuso la teoría del aprendizaje social (posteriormente teoría cognitivo-social): las personas aprenden observando a otros (modelos). Procesos: Atención (observar al modelo), Retención (recordar la conducta), Reproducción (imitar la conducta), Motivación (tener razón para imitarla). El experimento del muñeco Bobo demostró que los niños imitaban conductas agresivas observadas en adultos sin refuerzo directo. Incluye la autoeficacia: creencia en la propia capacidad."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la diferencia entre emoción primaria y secundaria según la psicología?",
+"a": "Las emociones primarias son aprendidas; las secundarias son innatas.",
+"b": "Las emociones primarias (miedo, alegría, tristeza, ira, sorpresa, asco, desprecio) son universales, innatas y reconocidas transculturalmente; las secundarias son más complejas y culturalmente mediadas (vergüenza, culpa, orgullo, envidia).",
+"c": "Las emociones secundarias no las podemos controlar, por lo que son más intensas que las primarias.",
+"correcta": "b",
+"exp": "Paul Ekman identificó 6-7 emociones básicas/primarias con expresiones faciales universales reconocidas en todas las culturas: miedo, alegría, tristeza, ira, sorpresa, asco (y desprecio). Son innatas y tienen bases evolutivas. Las emociones secundarias (o sociales): vergüenza, culpa, orgullo, envidia, celos, gratitud. Son más complejas, requieren autoconciencia y están más influidas por la cultura y el aprendizaje social."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los componentes del Big Five (OCEAN) en la teoría de los rasgos de personalidad?",
+"a": "Apertura, responsabilidad, extroversión, amabilidad y neuroticismo.",
+"b": "Optimismo, creatividad, empatía, asertividad y narcisismo.",
+"c": "Introversión, intuición, pensamiento, percepción y emoción.",
+"correcta": "a",
+"exp": "El modelo de los Cinco Grandes (Big Five/OCEAN), desarrollado por Costa y McCrae basándose en Allport y Cattell: O=Openness to experience (apertura a la experiencia: curiosidad, creatividad). C=Conscientiousness (responsabilidad: organización, disciplina). E=Extraversion (extroversión: sociabilidad, asertividad). A=Agreeableness (amabilidad: cooperación, empatía). N=Neuroticism (neuroticismo: inestabilidad emocional, ansiedad). La opción c) describe el MBTI (Myers-Briggs)."
+},
+{
+"tipo": "comp",
+"enunciado": "El proceso mediante el cual un organismo aprende a asociar un estímulo neutro con un estímulo incondicionado, de manera que el estímulo neutro acaba produciendo una respuesta similar a la del estímulo incondicionado, se denomina condicionamiento _______.\n\na) operante\nb) clásico\nc) vicario",
+"a": "operante",
+"b": "clásico",
+"c": "vicario",
+"correcta": "b",
+"exp": "El condicionamiento clásico (Pavlov, 1890s): se establece una asociación entre un estímulo neutro (EN, luego condicionado, EC) y un estímulo incondicionado (EI) que produce una respuesta incondicionada (RI). Tras el emparejamiento repetido EC-EI, el EC solo produce la respuesta condicionada (RC). Ejemplo: EC=campana, EI=comida, RI/RC=salivación. El condicionamiento operante (Skinner) usa refuerzos/castigos. El vicario (Bandura) es por observación."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es el concepto de inteligencia emocional propuesto por Goleman?",
+"a": "La capacidad intelectual medida por el coeficiente intelectual (CI). A medida que la capacidad intelectual se va desarrollando, el coeficiente intelectual puede ser mejorado con la experiencia",
+"b": "La capacidad para reconocer, comprender y gestionar las propias emociones y las de los demás; incluye autoconciencia, autorregulación, motivación, empatía y habilidades sociales.",
+"c": "La habilidad para resolver problemas matemáticos complejos.",
+"correcta": "b",
+"exp": "Daniel Goleman popularizó el concepto de inteligencia emocional (IE) en 1995, basándose en trabajos de Salovey y Mayer. La IE incluye: Autoconciencia: reconocer las propias emociones. Autorregulación: manejar las emociones impulsos. Motivación intrínseca. Empatía: reconocer emociones de otros. Habilidades sociales: gestionar relaciones. Goleman propuso que la IE puede predecir el éxito en la vida mejor que el CI. Aplica en liderazgo, educación y terapia."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la diferencia entre temperamento y carácter en el estudio de la personalidad?",
+"a": "Son sinónimos: ambos describen lo mismo en psicología.",
+"b": "El temperamento es la base biológica/innata de la personalidad (heredado, estable); el carácter es la parte moldeada por la experiencia, el aprendizaje y la cultura.",
+"c": "El carácter es innato; el temperamento es aprendido.",
+"correcta": "b",
+"exp": "Temperamento: disposición emocional y conductual de base biológica, presente desde la infancia, relativamente estable a lo largo de la vida (ej: Thomas y Chess: temperamento fácil, difícil, lento para calentar). Carácter: aspectos de la personalidad moldeados por la experiencia, el aprendizaje social, la cultura y las decisiones individuales. La personalidad = temperamento + carácter. Esta distinción es fundamental en psicología del desarrollo y en la evaluación de la personalidad."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las diferencias individuales en inteligencia medidas por los test psicométricos?",
+"a": "Los test de inteligencia miden exclusivamente la memoria. Es el principal factor que indica la personalidad y la facilidad que tiene una persona para detonar el proceso cognitivo",
+"b": "Los test psicométricos (como las escalas Wechsler) miden diferentes aspectos de la inteligencia: comprensión verbal, razonamiento perceptivo, memoria de trabajo y velocidad de procesamiento, expresados como CI.",
+"c": "El CI solo puede medirse en niños, no en adultos.",
+"correcta": "b",
+"exp": "Las escalas Wechsler (WPPSI, WISC, WAIS) son los test de inteligencia más utilizados clínicamente. Miden: Índice de Comprensión Verbal (ICV): vocabulario, similitudes, información. Índice de Razonamiento Perceptivo (IRP): cubos, matrices, figuras incompletas. Índice de Memoria de Trabajo (IMT): dígitos, aritmética. Índice de Velocidad de Procesamiento (IVP): clave de números, búsqueda de símbolos. CI total = combinación ponderada. CI promedio = 100 (DE=15). Rango normal: 85-115."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la teoría de las inteligencias múltiples de Howard Gardner?",
+"a": "Propone que solo existe un tipo de inteligencia general medida por el CI.",
+"b": "Propone que existen al menos 8 tipos de inteligencia independientes: lingüística, lógico-matemática, espacial, musical, corporal-kinestésica, naturalista, interpersonal e intrapersonal.",
+"c": "Propone que la inteligencia depende exclusivamente del tamaño del cerebro.",
+"correcta": "b",
+"exp": "Howard Gardner (1983, 'Frames of Mind') propuso que la inteligencia no es una capacidad unitaria sino un conjunto de habilidades relativamente independientes. Las 8 inteligencias: Lingüística (escritores, poetas), Lógico-matemática (científicos, matemáticos), Espacial (arquitectos, artistas), Musical, Corporal-kinestésica (deportistas, bailarines), Naturalista (biólogos), Interpersonal (líderes sociales), Intrapersonal (autoconocimiento). Esta teoría tiene gran impacto en educación (enseñanza diferenciada)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál es la diferencia entre estrés y ansiedad en psicología?",
+"a": "Son exactamente lo mismo; el término correcto es ansiedad.",
+"b": "El estrés es una respuesta adaptativa ante demandas externas identificables (estresores); la ansiedad es un estado de aprensión y activación fisiológica ante amenazas difusas o anticipadas, sin estímulo externo claramente identificado.",
+"c": "El estrés es siempre patológico; la ansiedad siempre es normal.",
+"correcta": "b",
+"exp": "Estrés: respuesta de activación fisiológica y psicológica ante demandas específicas del entorno que superan los recursos del individuo (Lazarus y Folkman: evaluación cognitiva). Puede ser agudo (breve) o crónico. Ansiedad: estado afectivo de aprensión, preocupación y activación del SNA ante amenazas percibidas o anticipadas, frecuentemente sin estímulo concreto. Cuando la ansiedad es excesiva, persistente y desproporcionada, constituye un trastorno de ansiedad (TAG, fobia, pánico, TOC)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son los trastornos psicológicos más frecuentes según la psicología clínica?",
+"a": "Solo la esquizofrenia es un trastorno psicológico frecuente.",
+"b": "Los trastornos de ansiedad (fobias, TAG, trastorno de pánico), la depresión, el TDAH, los trastornos de personalidad y el abuso de sustancias son los más prevalentes.",
+"c": "Los trastornos psicológicos son extremadamente raros en la población general.",
+"correcta": "b",
+"exp": "Según la OMS y el DSM-5, los trastornos más frecuentes son: Trastornos de ansiedad (fobia específica, TAG, pánico, agorafobia): los más prevalentes. Depresión mayor: segunda causa de discapacidad mundial. TDAH: 5-7% en niños. Trastornos de personalidad (límite, narcisista, antisocial). Trastorno por uso de sustancias. Trastornos del espectro autista. Trastornos alimentarios (anorexia, bulimia). La esquizofrenia, aunque grave, tiene prevalencia de solo ~1%."
+}
+];
+const TIEMPO_MIN = 40;
+const STATE = {qIdx:0,answers:{},timerSec:0,timerID:null};
+const $=id=>document.getElementById(id);
+const show=id=>$(id).style.display='block';
+const hide=id=>$(id).style.display='none';
+function fmtT(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function calcCNE(c,t){if(!t)return 1000;const z=((c/t)*100-50)/16.67;return Math.min(1300,Math.max(700,Math.round(1000+100*z)));}
+function cneColor(c){return c>=1050?'#1e8449':c>=950?'#d4ac0d':'#cc3300';}
+function cneLabel(c){return c>=1100?'Muy por encima de la media':c>=1050?'Por encima de la media':c>=950?'Cerca de la media':c>=900?'Por debajo de la media':'Muy por debajo de la media';}
+function shuffleReactivo(r){
+  if(r._opts)return;
+  const tc=r[r.correcta];
+  let opts=[{l:'a',t:r.a},{l:'b',t:r.b},{l:'c',t:r.c}];
+  if(r.tipo!=='asoc'&&r.tipo!=='comp'){
+    for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+  }
+  r._opts=opts; r._answerKey=opts.find(o=>o.t===tc).l;
+}
+function startExam(){
+  STATE.qIdx=0;STATE.answers={};
+  BANCO.forEach(r=>{delete r._opts;delete r._answerKey;shuffleReactivo(r);});
+  hide('screen-home');buildNavGrid();show('screen-exam');startTimer();renderQ();
+}
+function retryExam(){hide('screen-results');startExam();}
+function startTimer(){
+  STATE.timerSec=TIEMPO_MIN*60;renderTimer();
+  STATE.timerID=setInterval(()=>{STATE.timerSec--;renderTimer();
+    if(STATE.timerSec<=0){clearInterval(STATE.timerID);timeOut();}},1000);
+}
+function renderTimer(){
+  const tb=$('timer-box');tb.textContent=fmtT(STATE.timerSec);
+  tb.className='timer-box'+(STATE.timerSec<=60?' danger':STATE.timerSec<=180?' warn':'');
+}
+function timeOut(){hide('screen-exam');show('screen-timeout');}
+function finishAndShow(){hide('screen-timeout');showResults();}
+function buildNavGrid(){
+  const g=$('nav-grid');g.innerHTML='';
+  BANCO.forEach((r,i)=>{
+    const b=document.createElement('button');
+    b.className='nav-btn';b.id='nb-'+i;b.textContent=i+1;b.title=r.tipo;
+    b.onclick=(()=>{const x=i;return()=>goTo(x);})();
+    g.appendChild(b);
+  });
+  updateNav();
+}
+function updateNav(){
+  BANCO.forEach((r,i)=>{
+    const b=$('nb-'+i);if(!b)return;
+    let cls='nav-btn';
+    if(STATE.answers.hasOwnProperty(i))cls+=STATE.answers[i]===r._answerKey?' answered':' wrong-nav';
+    if(i===STATE.qIdx)cls+=' current';
+    b.className=cls;
+  });
+  $('progress-bar').style.width=(Object.keys(STATE.answers).length/BANCO.length*100)+'%';
+}
+function goTo(i){if(i<0||i>=BANCO.length)return;STATE.qIdx=i;renderQ();}
+function renderQ(){
+  const r=BANCO[STATE.qIdx],n=BANCO.length,i=STATE.qIdx;
+  $('q-num').textContent='Pregunta '+(i+1)+' de '+n;
+  $('q-text').textContent=r.enunciado;
+  $('btn-prev').disabled=i===0;
+  $('btn-next-nav').disabled=i===n-1;
+  $('btn-entregar').style.display=i===n-1?'block':'none';
+  const con=$('options');con.innerHTML='';
+  const saved=STATE.answers.hasOwnProperty(i)?STATE.answers[i]:null;
+  const answered=saved!==null,cl=r._answerKey;
+  r._opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';btn.dataset.key=o.l;
+    const sm=r.tipo==='asoc'||r.tipo==='comp';
+    btn.innerHTML='<span class="opt-letter">'+o.l.toUpperCase()+'</span><span style="'+(sm?'font-size:.83rem;line-height:1.6;':'')+'">'+o.t+'</span>';
+    if(answered){
+      btn.disabled=true;
+      if(saved===cl){if(o.l===cl)btn.classList.add('correct');}
+      else{if(o.l===saved)btn.classList.add('wrong');if(o.l===cl)btn.classList.add('correct');}
+    }else{btn.onclick=()=>selectOpt(o.l,btn);}
+    con.appendChild(btn);
+  });
+  const ex=$('explanation');
+  if(answered){
+    const ok=saved===cl;
+    ex.innerHTML=(ok?'✅ ':'❌ ')+(r.exp||'Respuesta correcta: '+cl.toUpperCase());
+    ex.className='explanation show'+(ok?'':' fail');
+  }else{ex.className='explanation';ex.innerHTML='';}
+  updateNav();
+}
+function selectOpt(key,cb){
+  const r=BANCO[STATE.qIdx];STATE.answers[STATE.qIdx]=key;
+  const cl=r._answerKey,ok=key===cl;
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.key===cl)b.classList.add('correct');
+    if(b===cb&&!ok)b.classList.add('wrong');
+  });
+  const ex=$('explanation');
+  ex.innerHTML=(ok?'✅ ':'❌ ')+(r.exp||'Respuesta correcta: '+cl.toUpperCase());
+  ex.className='explanation show'+(ok?'':' fail');
+  updateNav();
+}
+function pedirConfirmar(){
+  const p=BANCO.length-Object.keys(STATE.answers).length;
+  $('modal-msg').innerHTML=p>0?'Tienes <strong>'+p+'</strong> pregunta(s) sin responder. ¿Entregar?':'¿Entregar el simulacro?';
+  $('modal-bg').classList.add('open');
+}
+function cerrarModal(){$('modal-bg').classList.remove('open');}
+function confirmarEntrega(){cerrarModal();clearInterval(STATE.timerID);hide('screen-exam');showResults();}
+function showResults(){
+  let c=0,w=0,sk=0;
+  const porTipo={};
+  BANCO.forEach((r,i)=>{
+    const t=r.tipo||'regular';
+    if(!porTipo[t])porTipo[t]={c:0,t2:0,nom:t};
+    porTipo[t].t2++;
+    if(!STATE.answers.hasOwnProperty(i))sk++;
+    else if(STATE.answers[i]===r._answerKey){c++;porTipo[t].c++;}
+    else w++;
+  });
+  const tot=BANCO.length,pct=Math.round(c/tot*100),cne=calcCNE(c,tot),col=cneColor(cne);
+  $('res-score').textContent=c+'/'+tot+' ('+pct+'%)';
+  $('res-ok').textContent=c;$('res-fail').textContent=w;$('res-skip').textContent=sk;
+  $('cne-val').textContent=cne;$('cne-val').style.color=col;
+  $('cne-lbl').textContent=cneLabel(cne);$('cne-lbl').style.color=col;
+  $('cne-bar').style.width=((cne-700)/600*100)+'%';$('cne-bar').style.background=col;
+  $('cne-note').textContent='Estimado con '+c+' aciertos de '+tot+' ('+pct+'%). Z=(X-50)/16.67, ICNE=1000+100Z.';
+  const rv=$('review-list');rv.innerHTML='';
+  BANCO.forEach((r,i)=>{
+    const g=STATE.answers[i],cl=r._answerKey;
+    const om={};r._opts.forEach(o=>om[o.l]=o.t);
+    let st='skip',bd='Sin responder';
+    if(g){st=g===cl?'ok':'fail';bd=g===cl?'Correcta':'Incorrecta';}
+    rv.innerHTML+='<div class="rev-item"><div class="rev-header">'
+      +'<span class="rev-badge '+st+'">'+bd+'</span>'
+      +'<span class="rev-num">P.'+(i+1)+'</span></div>'
+      +'<div class="rev-q" style="white-space:pre-line;">'+r.enunciado+'</div>'
+      +(g?'<div class="rev-ans">Tu resp: '+g.toUpperCase()+') '+(om[g]||'')+'</div>':'')
+      +(g!==cl?'<div class="rev-ans ok-ans">✓ Correcta: '+cl.toUpperCase()+') '+(om[cl]||'')+'</div>':'')
+      +(r.exp?'<div class="rev-exp">💡 '+r.exp+'</div>':'')
+      +'</div>';
+  });
+  show('screen-results');
+}
+
+</script>
+</body>
+</html>
